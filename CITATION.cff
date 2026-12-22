@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "For the mathematical results cite the manuscript below. For the reproducibility code cite this release."
+type: software
+title: "Squarefree Level of Distribution 3/20 for Fouvry–Iwaniec Primes and Squarefree P5 Representations of Large Even Integers — Reproducibility files"
+version: 1.0.0
+authors:
+  - family-names: Huang
+    given-names: Haozun
+    orcid: "https://orcid.org/0009-0001-3656-0400"
+repository-code: "https://github.com/u5n/fi-primes-level-three-twentieths-p5"
+license: MIT
+keywords:
+  - Fouvry-Iwaniec primes
+  - Bombieri-Vinogradov theorem
+  - squarefree moduli
+  - weighted sieve
+  - exact rational arithmetic
+preferred-citation:
+  type: unpublished
+  title: "Squarefree Level of Distribution 3/20 for Fouvry–Iwaniec Primes and Squarefree P5 Representations of Large Even Integers"
+  authors:
+    - family-names: Huang
+      given-names: Haozun
+      orcid: "https://orcid.org/0009-0001-3656-0400"
+  year: 2026
+  version: 1.0.0
+  license: CC-BY-4.0
+  notes: "Preprint, 22 December 2026."
