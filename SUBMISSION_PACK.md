@@ -1,52 +1,36 @@
-# Release record for v1.0.0
-
-This is a local submission kit. The identifiers below are the intended repository and tag. No DOI is assigned in these files.
-
-## Metadata for all three destinations
+# Preprint release 1.1.0
 
 | Field | Value |
 |---|---|
 | Title | Squarefree Level of Distribution 3/20 for Fouvry–Iwaniec Primes and Squarefree P5 Representations of Large Even Integers |
 | Creator | Huang, Haozun |
 | ORCID | [0009-0001-3656-0400](https://orcid.org/0009-0001-3656-0400) |
-| Version | 1.0.0 |
-| Manuscript date | 2026-12-22 |
+| Version | 1.1.0 |
+| Manuscript date | 2026-12-23 |
 | Language and type | English, preprint |
+| Primary subject | math.NT |
 | MSC 2020 | 11N13, 11N36, 11P32, 11N32, 11R44 |
-| Keywords | Fouvry–Iwaniec primes, Gaussian primes, Bombieri–Vinogradov theorem, squarefree moduli, level of distribution, weighted sieve, almost primes |
-| Manuscript license | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Keywords | Fouvry–Iwaniec primes, Bombieri–Vinogradov theorem, squarefree moduli, Goldbach problem, almost primes, weighted sieve |
+| Manuscript license | [CC BY 4.0](LICENSE-paper.txt) |
 | Code and numerical certificate | [MIT](LICENSE) |
 
 ## Abstract
 
-For the Fouvry–Iwaniec primes $p=u^2+k^2$ with $u$ prime, we obtain a Bombieri–Vinogradov theorem at every level below $3/20$ over all odd squarefree moduli and a common residue class. The argument lifts the small-modulus estimate of OurGoldbachProofs, Theorem A, by comparing two congruences on each Gaussian line. With the finite-order Hecke consequence of *The extended Riemann hypothesis for Dedekind zeta functions*, we represent every sufficiently large even integer $X$ as $p+n$ with $n>1$ squarefree, having at most five prime factors, all at least $X^{2353/100000}$. The same bound holds for a fixed nonzero even shift of $p$. The proof separates low frequencies before applying a geometric estimate for primitive directions. Its short-direction argument extends rational relations from a dense segment to a full line. We also locate the critical levels for a single-marker family of Richert weights.
+For Fouvry–Iwaniec primes p = u² + k² with u prime, we obtain a Bombieri–Vinogradov estimate at every level θ < 3/20 over odd squarefree moduli with a common residue. We use the unweighted estimate of OurGoldbachProofs, Theorem A, at level 1/50. With the critical-line assertion for finite-order Hecke characters of ℚ(i), every sufficiently large even X has a representation X = p + n with n > 1 squarefree and at most five prime factors, each at least X^(2353/100000). For each fixed nonzero even a, the same factor conditions hold for n = p + a with p ≤ X. We compare two congruences on each Gaussian line, using interpolation on short segments to control resonant directions. A weighted sieve then gives the five-factor bound. For this family of weights the critical level lies strictly between 0.14970 and 0.14971.
 
-## Local acceptance
+## Edition and identifiers
 
-1. Run `python -I -B -X utf8 verify.py --require-zip` beside the archive. The last line must begin with `PASS`.
-2. Review the scope of the two external inputs in Section 1.2, the common residue in Theorem 1.1 and the sign of the shift in Corollary 1.3.
-3. Preserve file bytes and LF line endings. The distribution ZIP contains its own payload manifest. The adjacent SHA256SUMS covers that ZIP as well. Recompute both manifests after any change.
+The four results keep the numbering of [version 1.0.0](https://doi.org/10.5281/zenodo.25529625).
+The [all-versions DOI](https://doi.org/10.5281/zenodo.25529624) identifies the series. The [tagged source](https://github.com/u5n/fi-primes-level-three-twentieths-p5/tree/v1.1.0) identifies this specific revision. The [release page](https://github.com/u5n/fi-primes-level-three-twentieths-p5/releases/tag/v1.1.0) links to the archived edition.
 
-## GitHub
+## Downloads
 
-Use owner `u5n`, repository `fi-primes-level-three-twentieths-p5`, branch `main`, tag `v1.0.0`. Use the title above as the release name. The README links to the PDF first. For a source tree use the contents of the source ZIP, including its own SHA256SUMS. For the release assets use the external files below in order.
+1. [Manuscript](01-FI-Primes-Level-Three-Twentieths-P5-1.1.0.pdf)
+2. [Source archive](https://github.com/u5n/fi-primes-level-three-twentieths-p5/releases/download/v1.1.0/02-FI-Primes-Level-Three-Twentieths-P5-1.1.0-source.zip)
+3. [Release checksums](https://github.com/u5n/fi-primes-level-three-twentieths-p5/releases/download/v1.1.0/SHA256SUMS)
 
-1. [FI-Primes-Level-Three-Twentieths-P5-1.0.0.pdf](FI-Primes-Level-Three-Twentieths-P5-1.0.0.pdf)
-2. [FI-Primes-Level-Three-Twentieths-P5-1.0.0-source.zip](FI-Primes-Level-Three-Twentieths-P5-1.0.0-source.zip)
-3. [SHA256SUMS](SHA256SUMS)
+The source ZIP begins with the manuscript, followed by [main.tex](main.tex), the verification materials and an internal manifest. The standalone LaTeX source compiles with pdfLaTeX.
 
-Release summary for copying
+## Provenance
 
-> A squarefree level of distribution below 3/20 for Fouvry–Iwaniec primes, with squarefree five-factor representations of every sufficiently large even integer, fixed shifts and a rational certificate for single-marker thresholds. Section 1.2 specifies the small-modulus and finite-order Hecke inputs.
-
-## Zenodo
-
-Use the preprint metadata and abstract above. Put the PDF first and attach the source ZIP. If supplying the outer checksum file as well, readers can check the ZIP against its entry before extracting the remaining files. Identify the code license separately in the description. Cross-link the tagged repository once its public URL exists. Keep the version DOI and concept DOI distinct in any subsequent citation update.
-
-## Hexagon
-
-Use [main.tex](main.tex) as the single LaTeX source. The bibliography is inline. No external figures, styles or bibliography files are needed. Select number theory and supply the PDF, title, author, ORCID, abstract and manuscript license above. Use the same version metadata for the data attachment.
-
-## Suggested citation
-
-Haozun Huang (2026). *Squarefree Level of Distribution 3/20 for Fouvry–Iwaniec Primes and Squarefree P5 Representations of Large Even Integers*. Preprint, version 1.0.0. [Machine-readable citation](CITATION.cff).
+I chose the broad direction of this research and understand the work at that level. AI systems wrote the manuscript. Multiple AI agents reviewed the arguments, and scripts checked selected numerical and algebraic claims. I did not personally verify the technical mathematical derivations. I take responsibility for this submission.

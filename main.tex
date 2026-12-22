@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[letterpaper,textwidth=5.65in,textheight=8.38in,centering]{geometry}
+\usepackage[letterpaper,textwidth=6.25in,textheight=9.15in,centering]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,microtype}
 \usepackage{xcolor}
 \definecolor{linkblue}{RGB}{24,65,103}
@@ -9,8 +9,8 @@
 \hypersetup{
  pdftitle={Squarefree Level of Distribution 3/20 for Fouvry\textendash Iwaniec Primes and Squarefree P5 Representations of Large Even Integers},
  pdfauthor={Haozun Huang},
- pdfsubject={Analytic number theory. Distribution in residue classes and weighted sieves},
- pdfkeywords={Fouvry-Iwaniec primes, Bombieri-Vinogradov theorem, squarefree moduli, Gaussian primes, almost primes, Richert weights, level of distribution, Goldbach problem}}
+ pdfsubject={Analytic number theory. MSC 2020 11N13, 11N36, 11P32, 11N32, 11R44. Version 1.1.0},
+ pdfkeywords={Fouvry-Iwaniec primes, Bombieri-Vinogradov theorem, squarefree moduli, Gaussian primes, squarefree P5, almost primes, Richert weights, level of distribution, Goldbach problem}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -48,7 +48,16 @@
 \newcommand{\HH}{\mathcal H}
 \newcommand{\Klin}{\mathcal K}
 \newcommand{\bld}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\subjclass}[2][2020]{\par\noindent{\small\textit{#1 Mathematics Subject Classification.} #2\par}}
+\newcommand{\Bsmall}{\mathsf{B}_{1/50}}
+\newcommand{\Hi}{\mathsf{H}_{i}}
+\newcommand{\cB}{\mathfrak B}
 \raggedbottom
+\AtBeginDocument{%
+ \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}%
+ \setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}%
+ \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+ \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}}
 \setlength{\emergencystretch}{1.5em}
 \clubpenalty=8000
 \widowpenalty=8000
@@ -58,41 +67,39 @@
  Representations of Large Even Integers}
 \author{Haozun Huang\\[-1pt]
  \small\href{https://orcid.org/0009-0001-3656-0400}{ORCID 0009-0001-3656-0400}}
-\date{\small December 22, 2026}
+\date{\small 23 December 2026 \quad $\cdot$ \quad Version 1.1.0}
 \begin{document}
 \maketitle
 \begin{abstract}
-For the Fouvry--Iwaniec primes \(p=u^2+k^2\) with \(u\) prime, we obtain a
-Bombieri--Vinogradov theorem at every level below \(3/20\) over all odd
-squarefree moduli and a common residue class. The argument lifts the
-small-modulus estimate of OurGoldbachProofs, Theorem~A, by comparing
-two congruences on each Gaussian line. With the finite-order Hecke
-consequence of \emph{The extended Riemann hypothesis for Dedekind zeta
-functions}, we represent every sufficiently large even integer \(X\)
-as \(p+n\) with \(n>1\) squarefree, having at most five prime factors, all
-at least \(X^{2353/100000}\). The same bound holds for a fixed nonzero
-even shift of \(p\). The proof separates low frequencies before applying
-a geometric estimate for primitive directions. Its short-direction
-argument extends rational relations from a dense segment to a full
-line. We also locate the critical levels for a single-marker family of
-Richert weights.
+For Fouvry--Iwaniec primes \(p=u^2+k^2\) with \(u\) prime, we obtain a
+Bombieri--Vinogradov estimate at every level \(\theta<3/20\) over odd
+squarefree moduli with a common residue. We use the unweighted
+estimate of OurGoldbachProofs, Theorem~A, at level \(1/50\).
+With the critical-line assertion for finite-order Hecke characters
+of \(\Q(i)\), every sufficiently large even \(X\) has a representation
+\(X=p+n\) with \(n>1\) squarefree and at most five prime factors,
+each at least \(X^{2353/100000}\).
+For each fixed nonzero even \(a\), the same factor conditions
+hold for \(n=p+a\) with \(p\le X\).
+We compare two congruences on each Gaussian line, using interpolation
+on short segments to control resonant directions. A weighted sieve
+then gives the five-factor bound. For this family of weights the
+critical level lies strictly between \(0.14970\) and \(0.14971\).
 \end{abstract}
 
-\noindent{\small\textit{2020 Mathematics Subject Classification.}
-Primary 11N13, 11N36. Secondary 11P32, 11N32, 11R44.\par}
-\keywords{Fouvry--Iwaniec primes, Gaussian primes, squarefree moduli,
-level of distribution, almost primes, weighted sieves.}
+\subjclass[2020]{Primary 11N13, 11N36. Secondary 11P32, 11N32, 11R44.}
+\keywords{Fouvry--Iwaniec primes, Bombieri--Vinogradov theorem, squarefree
+moduli, Goldbach problem, almost primes, weighted sieve.}
 
 \section{Introduction}\label{sec:intro}
 
-How much of the distribution of a prime norm survives the requirement
-that one of its coordinates also be prime? For a sum of two squares the
-coordinate becomes a linear functional after Gaussian factorization.
-The length available in its kernel depends on which factors have been
-assigned to the direction of the line. We exploit the freedom to make
-this assignment before estimating the bilinear sum.
+A prime coordinate on a Gaussian integer becomes a linear condition
+after factorization. We choose one factor to set the direction of a
+line, then compare two norm congruences along that line. This lets us
+recover the main term from small moduli even when neither of the
+two factors has useful cancellation near rational frequencies.
 
-\subsection{Results}
+\subsection{External inputs and conventions}\label{sec:input}
 
 Let \(\FI\) be the set of rational primes \(p=u^2+k^2\) with \(u>0\)
 prime and \(k>0\) integral. Count each \(p\) once. Write
@@ -117,16 +124,37 @@ restricts a sum to odd squarefree integers. Set
  \pi_{\rm FI}(y;q,c)=\#\{p\in\FI:p\le y,\ p\equiv c\pmod q\}.
 \]
 
-\begin{theorem}[Squarefree level of distribution]\label{thm:bv}
-Assume the small-modulus estimate in Section~\ref{sec:input}.
-For \(0<\theta<3/20\) and fixed \(J,C>0\),
-\begin{equation}\label{eq:bv}
- \sup_{c\in\Z}\ \sqsum_{q\le x^\theta}\tau(q)^C
+For the divisor function \(\tau\) and \(C\ge0\) write
+\[
+ \cB(x;\theta,C)=\sup_{c\in\Z}\ \sqsum_{q\le x^\theta}\tau(q)^C
  \sup_{0\le y\le x}
- \bigl|\pi_{\rm FI}(y;q,c)-h_c(q)M(y)\bigr|
- \ll_{\theta,J,C} x(\log x)^{-J}.
+ \bigl|\pi_{\rm FI}(y;q,c)-h_c(q)M(y)\bigr|.
+\]
+One residue \(c\) serves all moduli. The endpoint may depend on \(q\).
+We use the following two inputs.
+
+\bld{\(\Bsmall\)}
+For all fixed \(J,C>0\), \(\cB(x;1/50,C)\ll_{J,C}x(\log x)^{-J}\).
+This is a restriction of the unweighted count in OurGoldbachProofs
+\cite[Theorem~A]{OGP}, including its analytic inputs. Their
+normalization gives \(M=\Psi M_0\) and \(h_c(q)=H(q,c)/\Psi\).
+
+\bld{\(\Hi\)}
+All nontrivial zeros of finite-order Hecke \(L\)-functions over
+\(\Q(i)\) lie on the critical line. This is the case of
+\cite[Theorem~1.1 and Corollary~1.2]{OAI} used for the upper sieve.
+It also follows from the Dedekind zeta assertion of Alp\"oge,
+Anonymous and Claude \cite{AAC} for the relevant ray class fields,
+by abelian factorization and holomorphy of the nonprincipal factors.
+
+\subsection{Results}
+
+\begin{theorem}[Squarefree level of distribution]\label{thm:bv}
+Assume \(\Bsmall\). For \(0<\theta<3/20\) and fixed \(J,C>0\),
+\begin{equation}\label{eq:bv}
+                 \cB(x;\theta,C)\ll_{\theta,J,C} x(\log x)^{-J}.
 \end{equation}
-There is no restriction on the sizes of the prime divisors of \(q\).
+The sum includes prime moduli and arbitrary products of distinct odd primes.
 \end{theorem}
 
 For even \(c\ne0\) extend \(h_c\) by \(h_c(2)=0\) and set
@@ -141,7 +169,7 @@ prime factors with multiplicity and \(P^-(n)\) be the least prime
 divisor of \(n>1\). We call \(n\) a \(P_k\) if \(\Omega(n)\le k\).
 
 \begin{theorem}[Large even integers]\label{thm:even}
-Under the two inputs in Section~\ref{sec:input}, for every sufficiently
+Assume \(\Bsmall\) and \(\Hi\). For every sufficiently
 large even \(X\) there are at least
 \begin{equation}\label{eq:result}
  0.022\,\sS(X)\frac{M(X)}{\log X}
@@ -151,7 +179,7 @@ distinct \(p\in\FI\) for which \(n=X-p>1\) is squarefree,
 \end{theorem}
 
 \begin{corollary}[Fixed shifts]\label{cor:shift}
-Under the same inputs, fix a nonzero even integer \(a\). For all
+Assume \(\Bsmall\) and \(\Hi\). Fix a nonzero even integer \(a\). For all
 sufficiently large \(X\), at least
 \(0.022\,\sS(-a)M(X)/\log X\) distinct \(p\in\FI\), \(p\le X\),
 have \(p+a>1\) squarefree with at most five prime factors, all at
@@ -166,7 +194,7 @@ functions \(F,f\) are specified by
 \]
 Here \(J_0=1\) up to 3 and \(j_0=0\) up to 2. Beyond these ranges
 \(J_0'(s)=j_0(s-1)/(s-1)\) and
-\(j_0'(s)=J_0(s-1)/(s-1)\), respectively. For \(0<Z<D/2\) put
+\(j_0'(s)=J_0(s-1)/(s-1)\), respectively. For \(0<D<1\) and \(0<Z<D/2\) put
 \(b=1/2-2Z\) and define
 \begin{align}
  H_{D,Z}(t)&=\min\{F((D-t)/Z),\ (b-t)^{-1}\},\label{eq:cost}\\
@@ -174,6 +202,7 @@ Here \(J_0=1\) up to 3 and \(j_0=0\) up to 2. Beyond these ranges
  \frac1{f(D/Z)}\int_Z^{Y_0}
         \left(\frac1t-\frac1{Y_0}\right)H_{D,Z}(t)\dd t .\label{eq:R}
 \end{align}
+All terminating decimals denote exact rational numbers.
 An entry of the minimum is \(+\infty\) when its denominator or sieve
 argument is nonpositive. For \(k=3,4,5\) let \(D_k\) be the infimum of
 \(D\in(0,1)\) for which \(\mathcal R<k+1\) at some \(Z,Y_0\) as above,
@@ -190,100 +219,94 @@ For the cost in \eqref{eq:cost}--\eqref{eq:R},
 \]
 \end{theorem}
 
-The optimization permits a separate choice of the cheaper upper bound
-at each marked prime. Thus the level of Theorem~\ref{thm:bv} lies on the
-positive side of the five-factor threshold. Even an arbitrarily fine
-choice of the switching set in this model leaves the four-factor
-threshold well above \(3/20\).
+At a marked prime of size \(X^t\) the two costs are the linear
+sieve with residual exponent \(D-t\) and an upper sieve on Gaussian
+generators. Even with the cheaper choice at every \(t\), the
+four-factor threshold for this cost exceeds \(3/20\).
 
-\subsection{External inputs and conventions}\label{sec:input}
+\subsection{Relation to recent work}
 
-We use the unweighted assertion of OurGoldbachProofs
-\cite[Theorem~A]{OGP} at level \(1/50\), namely \eqref{eq:bv} with
-\(\theta=1/50\). This invocation includes the analytic inputs of that
-theorem. In their notation \(M=\Psi M_0\) and \(h_c(q)=H(q,c)/\Psi\).
-Our second input, used directly only in the upper sieve of
-Section~\ref{sec:ray}, is the critical-line assertion for finite-order
-Hecke characters of \(\Q(i)\). We use OpenAI
-\cite[Theorem~1.1 and Corollary~1.2]{OAI}. Equivalently one can use
-the Dedekind zeta theorem of Alp\"oge, Anonymous and Claude
-\cite{AAC} for the finite ray class fields in question, by abelian
-factorization and holomorphy of the nonprincipal factors. Both
-formulations give the same prime ideal estimate. No characters of
-nonzero archimedean type are needed in this upper sieve.
+Fouvry and Iwaniec \cite{FI} proved the prime asymptotic.
+Grimmelt \cite[Theorem~1.3 and Corollary~1.4]{Gr} treated
+progressions to logarithmic moduli. OurGoldbachProofs \cite{OGP}
+prove two distribution estimates with different quantifiers.
+Their Theorem~A allows all moduli and a separate maximum over
+residues at every level below \(1/8\). Their Theorem~B reaches
+levels below \(3/22\) for a common residue on moduli admitting a
+prescribed factorization. Theorem~\ref{thm:bv} keeps the common
+residue and covers every odd squarefree modulus up to \(x^\theta\),
+including primes, for each \(\theta<3/20\).
 
-\subsection{Method of proof}\label{sec:method}
-
-A direct asymptotic evaluation after a combinatorial identity would
-ask for separate main terms for many divisor convolutions. There is
-a simpler comparison. Write \(q=rs\), where \(r\) collects the prime
-factors up to a large fixed power of \(\log X\). Except for a set of
-small harmonic mass, \(r\le X^{.01}\). If \(S_q\) counts a block of
-norms in the class \(c\), the relevant quantity is
-\[
-                         S_q-\frac1s S_r .
-\]
-The mean of the new local conditions at \(s\) is \(1/s\) to the
-required accuracy. We can therefore put the combinatorial identity
-back together at \(r\) before evaluating a main term. The gain is
-especially useful at zero frequency, where a long convolution may
-have no cancellation uniform in its individual variables.
-
-The choice of identity determines the longest divisor sum to which
-Poisson summation must be applied. A free factor beyond \(X^{.451}\)
-leaves a divisor at most \(2X^{.549}\). The classical root-spacing
-estimate then works even with the full \(Q^{3/2}\) loss. In every
-remaining term of the fourth-order Heath--Brown identity there is a
-factor of size between \(X^{.01}\) and \(X^{.348}\). Give this factor
-to the direction \(v\) in the Gaussian product \(z\ol v\). The
-other coefficient is a general convolution. There is little reason
-for its Fourier transform to be small near rational points of low
-order. We project those frequencies out, restore compact support,
-and compare the two moduli on each line for the projected part.
-The only prime distribution theorem needed for that comparison is
-the classical Bombieri--Vinogradov theorem for the prime coordinate.
-
-What remains is an inverse question about directions. If averaging
-along many lines fails to save, how accurately must the frequency be
-approximated by a rational vector? For intermediate lengths,
-resonances on one norm class yield many more differences than points.
-This extra supply excludes a full-rank lattice and confines the
-possible rational centres. For shorter lengths a line of resonant
-directions carries rational labels with varying denominators.
-A determinant with 21 columns gives a rational relation on a short
-segment. Cancellation in the denominator can be large at individual
-sites. Controlling these sites by a resultant makes it possible to
-interpolate on successively longer intervals, always returning to
-the original labels. Four or five transverse lines then determine
-a single centre. Its images under multiplication by \(q\) can overlap,
-and the cost of this overlap enters the final energy estimate.
-
-\subsection{Relation to earlier work}
-
-Fouvry and Iwaniec \cite{FI} established the prime asymptotic.
-Grimmelt \cite[Theorem~1.3 and Corollary~1.4]{Gr} obtained the
-progression estimates for logarithmic moduli. Theorems A and B
-of \cite{OGP} give every level below \(1/8\) for all moduli and
-below \(3/22\) for moduli with a specified factorization. The former
-allows a maximum over residues inside the sum. We retain the
-common-class convention of the latter and restrict to squarefree
-moduli. The line-averaging operator, completion on a conic and the
-spacing argument in the Type I estimate come from
-\cite[Sections~3, 4 and 6]{OGP}. We give the details needed for the
-projected coefficients.
-
-Corollary~2 of \cite{OGP} treats both \(X-p\) and \(p+a\) with six
-factors and roughness \(X^{1/56}\). See also the separate formal
-development \cite{P6} for the even-integer statement. The change
-from six factors to five in Theorem~\ref{thm:even} uses the additional
-distribution in the lower sieve and in the first part of the
-marked-prime integral. The second part still uses a sieve on Gaussian
+Corollary~2 of \cite{OGP} treats \(X-p\) and \(p+a\) with six
+factors and roughness \(X^{1/56}\). The even-integer case has a
+separate formal development \cite{P6}. We use their averaging on
+lines, completion on a conic and root spacing
+\cite[Sections~3, 4 and 6]{OGP}. The additional distribution
+enters both the lower sieve and the first part of the marked-prime
+integral. The second part retains the upper sieve on Gaussian
 prime generators.
+
+\bld{Version note}
+Theorems~\ref{thm:bv}, \ref{thm:even} and \ref{thm:crit} and
+Corollary~\ref{cor:shift} retain the numbers and conclusions of the
+\href{https://doi.org/10.5281/zenodo.25529625}{original preprint}.
+The notation \(\Bsmall,\Hi\) makes its two inputs explicit. In particular
+the maximum over the residue in Theorem~\ref{thm:bv} remains
+outside the modulus sum.
+
+\subsection{Proof architecture}\label{sec:method}
+
+\bld{Recovering the main term}
+Write \(q=rs\), with \(r\) supported on primes below a logarithmic
+cutoff. Outside a set of small harmonic mass \(r\le X^{.01}\).
+For a block \(S_q\) of norms in the class \(c\) we estimate
+\(S_q-S_r/s\) before evaluating either term.
+Proposition~\ref{prop:comp} then lets us reassemble the divisor
+convolutions at \(r\) and apply \(\Bsmall\) just once.
+The root-spacing bound \eqref{eq:offzero} costs
+\(\sqrt{Xd}\,Q^{3/2}\) up to \(X^\eps\). At \(Q=X^{3/20}\) this
+requires a divisor exponent below \(.55\). A free factor exceeding
+\(X^{.451}\) leaves \(d\le2X^{.549}\). Otherwise
+Lemma~\ref{lem:choice} supplies a direction with
+squared length between \(X^{.01}\) and \(X^{.348}\). The upper endpoint leaves a saving
+of \(.002\) when the lifting errors are summed in Section~\ref{sec:low}.
+
+\bld{Which frequencies survive}
+The large coefficient in the Gaussian product may have substantial
+mass near low-order rationals. Lemma~\ref{lem:project} removes these
+discs and bounds the mass that returns when we restore compact
+support. For the complementary frequencies the differences on a
+conic give the required rank bound in Section~\ref{sec:medium}.
+For shorter directions, Lemma~\ref{lem:line} extends a rational
+relation from a dense segment. Lemma~\ref{lem:common} uses five
+families of lines to obtain a common centre. The overlap of its
+images under multiplication by \(q\) is charged in
+Section~\ref{sec:short}.
+
+\bld{Lifting and sieving}
+On the removed discs we fix one Fourier component before summing
+over moduli. Lemma~\ref{lem:lift} counts the lifts at \(s\), leaving
+ordinary primes of size \(\sqrt X\) in progressions. After
+Theorem~\ref{thm:bv} is assembled, Proposition~\ref{prop:mark}
+uses \(\Hi\) to bound the cost of large marked primes. The count
+in Section~\ref{sec:five} uses one fixed switch. The continuous
+optimization in Section~\ref{sec:cert} is independent of this count.
 
 \section{A comparison of two moduli}\label{sec:compare}
 
-Write \(L=\log X,\ Y=\sqrt X,\ Q\le X^{3/20}\). We use \(\llog\)
-to allow a fixed power of \(L\). The power may depend on fixed
+The notation below applies throughout the comparison and the sieve.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\(L=\log X,\ Y=\sqrt X\) & logarithmic and coordinate scales\\
+\(q\le Q\le X^{3/20},\ R<q\le2R\) & modulus, upper limit and dyadic block\\
+\(q=rs,\ P=L^\kappa\) & factors supported on primes \(\le P\) and \(>P\)\\
+\(A,B,\ K=A/(BR)\) & lengths of \(z,v\) and scale along a line\\
+\(D,Z,Y_0,W\) & sieve level, roughness, marker limit and switch exponents\\
+\bottomrule
+\end{tabular}
+\end{center}
+We use \(\llog\) to allow a fixed power of \(L\). The power may depend on fixed
 smoothness bounds and on the desired saving. All appearances of
 \(X^{o(1)}\) multiplying an error with a power saving are uniform for
 the displayed ranges. For a vector \(z=(z_1,z_2)\) write
@@ -313,7 +336,7 @@ Fix an interval \(I\subset(X,2X]\). For \(n=\ell^2+m^2\) consider
  S_q=\sum_{\substack{\ell>0,\ m\in\Z\\ n\in I,\ n\equiv c\res q}}
        \one_{\ell\ {\rm prime}}\frac{\Lambda(n)}{\log n}.
 \end{equation}
-Take \(P=L^F\), where \(F\) in this notation is a constant.
+Take \(P=L^\kappa\) for a large fixed \(\kappa\).
 Write \(q=rs\) with \(r\) the product of its prime divisors at most
 \(P\). Unless otherwise specified, \(\qq\) consists of the odd
 squarefree \(q\le Q\) with \((q,c)=1,\ r\le X^{.01}\). The factors
@@ -325,21 +348,20 @@ For \(s\) so obtained,
 Each local factor differs from 1 by \(O(1/p)\), and
 \(\omega(s)\ll L\).
 
-\begin{proposition}\label{prop:comp}
-Given \(J>0\), if \(F\) is sufficiently large in terms of \(J\), then
+\begin{proposition}[Comparison of norm classes]\label{prop:comp}
+Given \(J>0\), if \(\kappa\) is sufficiently large in terms of \(J\), then
 \[
        \sum_{q\in\qq}|S_q-S_r/s|\ll_J XL^{-J}.
 \]
 The estimate is uniform in \(c,I,Q\).
 \end{proposition}
 
-We prove Proposition~\ref{prop:comp} in Sections~\ref{sec:hb}--\ref{sec:assembly}.
-Here we record the reduction to it. With \(\nu=1/(2F)\), Rankin's
+With \(\nu=1/(2\kappa)\), Rankin's
 inequality gives
 \begin{align*}
  \sqsum_{\substack{q\le Q\\r>X^{.01}}}\frac1q
  &\ll L X^{-.01\nu}\prod_{p\le P}(1-p^{-1+\nu})^{-1}\\
- &\ll L X^{-.01\nu}\exp(O_F(\sqrt L)).
+ &\ll L X^{-.01\nu}\exp(O_\kappa(\sqrt L)).
 \end{align*}
 In the last step it suffices to sum over integers up to \(P\).
 For the unweighted prime count we may therefore discard these moduli
@@ -376,15 +398,14 @@ mesh of spacing \(XL^{-M_2}\). The sum of the endpoint estimates bounds
 the sum of the maxima on the mesh. Monotonicity between consecutive
 endpoints costs at most \(O(h_c(q)XL^{-M_2})\) in addition, by the
 integral for \(M\). Choose \(M_1,M_2\) before the endpoint precision.
-The strict inequality \(\theta<3/20\) ensures \(x^\theta\le X^{3/20}\)
-on the retained blocks. This proves Theorem~\ref{thm:bv} from the
-proposition.
+Since \(\theta<3/20\), every retained block satisfies
+\(x^\theta\le X^{3/20}\).
 
 \subsection{Removing boundaries and large coefficients}\label{sec:remove}
 
 For a subset of moduli let \(D(n)=\sum_q\one_{n\equiv c\res q}\).
 The Chinese remainder theorem gives
-\begin{equation}\label{eq:D2}
+\begin{equation}\label{eq:progression-moment}
  \sum_{n\le2X}D(n)^2\ll X\sum_{q,q'\le Q}\frac1{[q,q']}+Q^2
  \ll XL^3+Q^2 .
 \end{equation}
@@ -417,7 +438,7 @@ there are \(O(YL^H)\) such pairs. Even with divisor weights their total
 cost over the moduli is at most \(X^{.65+o(1)}\).
 A factor \(\tau(d)^k\), \(d\mid n\), can be cut at any sufficiently
 large power of \(L\) with arbitrary logarithmic saving by
-\eqref{eq:D2} and higher divisor moments. All these operations precede
+\eqref{eq:progression-moment} and higher divisor moments. All these operations precede
 the choice of a spectral cutoff.
 
 \section{Choosing a Gaussian factor}\label{sec:hb}
@@ -436,12 +457,10 @@ identity. The fourth power under convolution of
 \begin{lemma}[Choice of variable]\label{lem:choice}
 The terms of \eqref{eq:hb} on \(X<n\le2X\) can be partitioned with
 smooth weights on the free variables into the following two forms.
-\begin{enumerate}
-\item A constant or logarithmic variable is left free, with complementary
-product \(d\le 2X^{.549}\).
-\item A single factor \(t\) has \(X^{.01}\le t\le X^{.348}\).
-All conditions selecting it are products of one-variable conditions.
-\end{enumerate}
+In the first, a constant or logarithmic variable is free and its
+complementary product satisfies \(d\le2X^{.549}\). In the second,
+a factor \(X^{.01}\le t\le X^{.348}\) is selected by a product of
+one-variable conditions.
 \end{lemma}
 \begin{proof}
 Take a smooth \(0\le w\le1\), zero up to 1 and one from 2 on. For
@@ -488,8 +507,7 @@ Up to a factor \(1/4\) the rectangular sum now takes the form
   \sum_{z\in\Z^2}f_1(z)\lambda(z\cdot v)
                    \one_{Nz\,Nv\equiv c\res q}.
 \end{equation}
-Here \(f_1\) is a coefficient on the large variable, unrelated to the
-lower sieve function \(f\). We have \(|z|\asymp A,\ |v|\asymp B\),
+The coefficient \(f_1\) is supported on the large variable. We have \(|z|\asymp A,\ |v|\asymp B\),
 \begin{equation}\label{eq:range}
  AB\asymp\sqrt X,\qquad X^{.01}/2\le B^2\le2X^{.348},\qquad
  \frac A{QB}\gg X^{.002}.
@@ -500,7 +518,7 @@ Section~\ref{sec:remove}. They are common to the moduli. The following
 comparison, with any prescribed logarithmic saving, will suffice.
 \begin{proposition}[Bilinear comparison]\label{prop:bilin}
 Under \eqref{eq:range}, for the coefficients in \eqref{eq:Cq} and
-sufficiently large \(F=F(J,C_0)\),
+sufficiently large \(\kappa=\kappa(J,C_0)\),
 \[
   \sum_{q\in\qq}\big|C_q(f_1)-s^{-1}C_r(f_1)\big|
       \ll_{J,C_0} A^2B^2 L^{-J}.
@@ -525,9 +543,10 @@ In particular for every positive integer \(h\) and residue \(b'\),
 
 \section{Removing the low frequencies}\label{sec:projection}
 
-The large variable in \eqref{eq:Cq} need not carry a M\"obius factor.
-Instead of asking it to have small Fourier coefficients, we estimate
-the part of its spectrum on which the line averages have small energy.
+The order of the two cutoffs matters. We first split the spectrum
+of \(f_1\), then multiply both pieces by the same spatial cutoff.
+The gap between the radii indexed by \(E_0\) and \(E\) pays for
+the resulting convolution in \eqref{eq:Schur}.
 
 For a sequence \(a\) on \(\Z^2\) let
 \(\widehat a(t)=\sum_z a(z)e(z\cdot t)\) on \(\T^2=(\R/\Z)^2\)
@@ -549,7 +568,7 @@ Define
 The last multiplication restores the bounded length of each line
 after the projection.
 
-\begin{lemma}\label{lem:project}
+\begin{lemma}[Spectral leakage]\label{lem:project}
 We have \(\|a_1\|_2\le\|f_1\|_2\ll AL^{C_0}\) and
 \[
  \int_{\EE_E}|\widehat f_1(t)|\dd t+\|a_1\|_\infty
@@ -592,7 +611,7 @@ estimate holds on replacing the moduli by their distinct small parts.
 
 We develop the estimate for a function \(a\) supported on
 \(|z|\ll A\), and later take \(a=a_1\). Write \(w=iv\),
-\(K=A/(RB)\), and let \(M_{qw}\) denote multiplication by
+\(K=A/(BR)\), and let \(M_{qw}\) denote multiplication by
 \(\one_{Nz\,Nw\equiv c\res q}\). The mask is zero for a nonunit
 \(Nw\). Group by \(\gamma=z\bmod q\) and \(\ell=z\cdot v\).
 There are \(\llog q\) choices of \(\gamma\) per direction and
@@ -659,7 +678,7 @@ the split by \(h\).
 \begin{proof}
 An original order \(u\) becomes \(u/(q,u)\) after multiplication by
 \(q\). Two centres in the group differ by a point killed by \(q\)
-and \(dh\), hence by \(h\). Removing a common phase leaves distinct
+and \(dh\), hence by \(h\). Cancelling a common exponential leaves distinct
 characters modulo \(h\). The squared sum of the grouped transform
 over \(\delta\bmod h\), using any lifts to \(\gamma\bmod q\), equals
 \(h^2q^{-4}\sum_{\rm group}|\widehat a(t)|^2\).
@@ -774,7 +793,7 @@ range \eqref{eq:power} implies \(R\ge X^{.006}\). In particular
 of two conics and the multiplicity of a given difference is useful
 when \(q\) has many prime factors.
 
-\begin{lemma}\label{lem:diff}
+\begin{lemma}[Differences on a conic]\label{lem:diff}
 Let \(\mathcal W\) be a set of \(m\ge B^2/(qL^{C_2})\) directions
 of one unit norm modulo \(q\). Then
 \[
@@ -884,10 +903,12 @@ again reduced the exceptional frequencies to \(\EE_{E_0}\).
 
 \section{Short directions}\label{sec:short}
 
-Here \(B\le R^{3/5}\). The number of directions on an individual
-conic can be too small for the preceding argument. We first collect
-the directions for which \emph{some} modulus gives a resonance.
-Their labels need not have a common denominator.
+For \(B\le R^{3/5}\) we collect directions resonant for at least
+one modulus. A determinant gives a relation locally. To extend it
+we control cancellation in the denominator by a resultant and
+return to the original labels at each enlargement. The density
+parameter \(C_5\) is fixed last, after the radii in
+\eqref{eq:Schur}, as detailed in Section~\ref{sec:constants}.
 
 \subsection{Rational labels on a line}
 
@@ -1065,9 +1086,8 @@ are equal, including on all lines discarded at the outset.
 If \(u>2RX^{2\eta}\), the reduced denominator \(v_w\) of each label
 divides \(u\), and \(u/v_w>X^{2\eta}\) divides \(p\cdot w\).
 For each such divisor \(d\mid u\) the kernel lattice has index \(d\).
-The number of primitive directions in the box is \(O(1+B^2/d)\):
-in rank one there are at most two, and in rank two use the volume
-bound. Summing over divisors gives
+The box contains \(O(1+B^2/d)\) primitive directions by the
+volume bound in rank two and the bound of two in rank one. Summing over divisors gives
 \(O(\tau(u)(1+B^2X^{-2\eta}))\), contradicting the density.
 Finally the largest determinant of two selected directions is
 \(\gg_{\log}B^2\), by the same change of basis with the full lattice.
@@ -1080,7 +1100,7 @@ Let \(a=a_1\), \(G_w=\sum_q T_{qw}a\). Each summand is supported
 on \(|z|\ll A\), has absolute value at most \(\|a\|_\infty\), and
 obeys its original mask. Two compatible masks prescribe one unit
 norm class modulo \([q,q']\ll A\). Covering the support by complete
-boxes and using \eqref{eq:D2} gives
+boxes and using \eqref{eq:progression-moment} gives
 \begin{equation}\label{eq:physical}
       \sum_w\|G_w\|_2^2\llog B^2A^2\|a\|_\infty^2 .
 \end{equation}
@@ -1182,9 +1202,10 @@ and all remaining blocks, even among the small parts, have
 
 \section{Comparison on a single Gaussian line}\label{sec:low}
 
-We now evaluate the part \(a_0\) of \eqref{eq:proj}. On this part
-we can compare congruences before making any estimate for the
-large-variable coefficient. For \(m\ge1\) write
+The partition of the low frequencies must work for every \(q\).
+With a single component of denominator \(u\) fixed, a class modulo
+\(ur\) lifts through \(s\) because \((ur,s)=1\). No coprimality
+between \(u\) and \(r\) enters this step. For \(m\ge1\) write
 \[
  \mathcal E(Y;m)=
  \max_{(b,m)=1}\sup_{2\le y\le2Y}
@@ -1213,7 +1234,7 @@ inequality in \(\ell^1(\qq)\), the cost of the superposition is at most
 \end{equation}
 The first factor is bounded in Lemma~\ref{lem:project}. In the second
 factor \(u,j,\xi\) are fixed throughout the modulus sum. We choose
-\(F>E+1\), so \((ur,s)=1\), even when \(u\) and \(r\) have a
+\(\kappa>E+1\), so \((ur,s)=1\), even when \(u\) and \(r\) have a
 common factor.
 
 \begin{lemma}[Lifting along a line]\label{lem:lift}
@@ -1245,7 +1266,7 @@ The parameter \(j'\) therefore traverses the \(k\)-classes bijectively
 modulo \(r\), proving the bound on \(J_{r,v}\). Each admitted class
 modulo \(ur\) lifts to exactly \(\rho_\ell(s)\) classes modulo \(urs\):
 adding \(ur\) to \(j'\) changes \(k\) by a unit modulo \(s\).
-The phase in \eqref{eq:atom} is constant on each original class.
+The exponential in \eqref{eq:atom} is constant on each original class.
 
 For one progression of step \(m\), summing a compactly supported
 function of bounded variation differs from \(1/m\) times its integral
@@ -1300,15 +1321,15 @@ Indeed the first factor sums over \(ur\) with cost
 \(O(B^2)\) directions. Since \(uQ\le Y^{.31}\) and \(q\mapsto uq\)
 is injective, \eqref{eq:classic} gives any desired logarithmic saving.
 All powers lost in \eqref{eq:mink} can be paid by increasing that
-saving and then \(F\). The exponents in the complete-class estimates
-are independent of \(F\).
+saving and then \(\kappa\). The exponents in the complete-class estimates
+are independent of \(\kappa\).
 
 For \(a_1\) use Proposition~\ref{prop:high} on dyadic blocks on both
 sides, collecting identical \(r\)'s with \(\sum_s1/s\ll L\).
 This proves the comparison.
 \end{proof}
 
-\section{Free variables and completion of the distribution proof}
+\section{Free variables and root spacing}
 \label{sec:typeone}
 
 In the first form of Lemma~\ref{lem:choice} the free variable is
@@ -1336,8 +1357,7 @@ When \((d,\ell)=1\) this is exact. Otherwise \(\ell\mid d\), and
 both the old and new conditions imply \(\ell\mid m\). Every new
 solution still has \(d\mid n\). Thus the representation and divisor
 multiplicities at each pair cost \(X^{o(1)}\), and the total error
-is \(O(QYL^H X^{o(1)})\). We have used the primality of \(\ell\)
-at this point.
+is \(O(QYL^H X^{o(1)})\). 
 
 Put \(P_{\ell,d}(v)=G_d((\ell/Y)^2+v^2)\), and use the negative sign
 in the real Fourier transform. Poisson summation in \(m\) gives for
@@ -1394,9 +1414,8 @@ Derivatives in \(\log r'\) hit either the weight or its frequency
 argument. In the second case \(v^j\partial_v^j\widehat P(v)\) is
 uniformly logarithmically bounded by integration by parts. Two
 derivatives give the common majorant \(O_{\log}((1+|\xi|)^{-2})\)
-on the entire dual line. This leaves a phase depending on \(d/T\)
-and coefficients depending jointly on \(k,\ell\) and the dual
-parameter.
+on the entire dual line. The exponential depends on \(d/T\)
+and the coefficients on \(k,\ell\) and the dual parameter.
 
 For each sign and each unit class \(d_0\bmod q\), group by \(n=k\ell\)
 with \(k>0\). The resulting coefficients have the form
@@ -1458,7 +1477,7 @@ Here \(\rho(d)\le\tau(d)\) also for nonsquarefree \(d\).
 This argument only uses a harmonic bound for the divisor coefficients
 and works without change for \(d\le X^{.62208}\).
 
-\subsection{Assembly}\label{sec:assembly}
+\subsection{Completion of the comparison}\label{sec:assembly}
 
 \begin{proof}[Proof of Proposition~\ref{prop:comp}]
 Choose the strip and rectangle exponents of Section~\ref{sec:remove}
@@ -1467,9 +1486,9 @@ number of rectangles, fix the coefficient and divisor cutoffs.
 For the free variables use \eqref{eq:offzero} and the zero-mode
 comparison. For every remaining rectangle apply
 Proposition~\ref{prop:bilin}, with the order of choices in
-Section~\ref{sec:constants}. Finally take \(F\) large enough to
+Section~\ref{sec:constants}. Finally take \(\kappa\) large enough to
 absorb the fixed logarithmic factors multiplying \(1/P\). For
-this fixed \(F\) the Rankin bound in Section~\ref{sec:compare}
+this fixed \(\kappa\) the Rankin bound in Section~\ref{sec:compare}
 still saves every power of \(L\). The identity \eqref{eq:hb}
 reassembles the original sums at both moduli. This proves the
 proposition and completes the proof of Theorem~\ref{thm:bv}.
@@ -1477,15 +1496,13 @@ proposition and completes the proof of Theorem~\ref{thm:bv}.
 
 \section{An upper sieve for a marked prime}\label{sec:ray}
 
-We treat the two applications together. In the first row \(X\) is
-even, and in the second \(a\ne0\) is fixed and even.
+For \(p\in\FI,\ p\le X\), the two rows are
 \[
- \begin{array}{c@{\qquad}cc}
- \toprule
- n & c & \text{range}\\ \midrule
- X-p & X & p\in\FI,\ p\le X\\
- p+a & -a & p\in\FI,\ p\le X\\ \bottomrule
- \end{array}
+ (n,c)=
+ \begin{cases}
+ (X-p,X) & \text{for even }X,\\
+ (p+a,-a)& \text{for fixed nonzero even }a .
+ \end{cases}
 \]
 Impose \(1<n\le X\) and discard \(p\mid c\). This removes
 \(O_a(1)+O(\log X)\) values, with no \(a\)-dependence in the first
@@ -1506,7 +1523,7 @@ We use the following version of the marked-prime sieve of
 allows the marked prime to exceed the distribution level of
 Theorem~\ref{thm:bv}.
 
-\begin{proposition}\label{prop:mark}
+\begin{proposition}[Cost of a marked prime]\label{prop:mark}
 For a prime \(d\ge z,\ (d,c)=1\), put \(t=\log d/L\).
 Suppose \(t\le1/2-2Z-\delta\) for fixed \(\delta>0\). For fixed
 \(0<\eps<\min(\delta/2,2Z,1/4)\),
@@ -1537,7 +1554,7 @@ The sum over units kills characters nontrivial on the units. Each
 remaining character defines a ray class character of conductor norm
 at most \(m^2\), since \(\Z[i]\) is principal. Only the trivial
 character gives the principal term. The standard prime ideal explicit
-formula under the second input of Section~\ref{sec:input} gives an
+formula under the hypothesis \(\Hi\) gives an
 error \(O(\sqrt X\log^C(2Xm))\) per character, uniformly in the
 conductor. In fact truncating the weighted formula at height \(X\),
 the zeros up to that height contribute
@@ -1646,11 +1663,6 @@ The sum is at most \(\log z+O(1)\) uniformly. As
 
 \section{Five factors}\label{sec:five}
 
-We turn to the lower bound. A prime divisor of \(n\) will be marked
-with a weight depending only on its size. The direct upper sieve is
-cheaper at small markers. The bound in Proposition~\ref{prop:mark}
-remains finite as the marker passes the available distribution level.
-
 \subsection{The two mass estimates}
 
 Fix \(D<3/20\), \(0<Z<D/2\), and let \(\mathcal A\) be the set in
@@ -1710,7 +1722,7 @@ take the upper limit in \(X\), then refine the mesh and let the
 losses decrease to zero. Both denominators stay bounded away
 from zero on their respective compact intervals.
 
-\subsection{A fixed choice with slack}
+\subsection{The five-factor inequality}
 
 For squarefree \(n\le X\) with \(\Omega(n)\ge6\) one has
 \(\mathcal F(n)\ge6-\log n/(Y_0L)\ge6-1/Y_0\).
@@ -1720,7 +1732,12 @@ in either row satisfies
        N_5\ge |\mathcal A|-
         \frac{\sum_{p\in\mathcal A}\mathcal F(n)}{6-1/Y_0}.
 \end{equation}
-Take the rational values
+We choose \(D=.1499\) between the five-factor witness
+\(.14971\) and the distribution limit \(3/20\). With \(Z,Y_0\) fixed below, the two
+costs in \eqref{eq:cost} cross at a point of
+\([.122176289,.122176290]\).
+A fixed cut to its left gives rational integration limits.
+We use
 \[
   D=.1499,\qquad Z=.02353,\qquad Y_0=.31346,\qquad W=.12217 .
 \]
@@ -1753,10 +1770,9 @@ The coefficient in units \(B_0\) is then
      \frac{2f(D/Z)}{\Klin Z}\,
      \frac{m-\mathcal R(D,Z,Y_0)}{m-1/Y_0}.
 \end{equation}
-We prove Theorem~\ref{thm:crit} by enclosing the entire admissible
-set of parameters at each lower endpoint and exhibiting an interior
-point at each upper endpoint. The proof uses only the specified
-cost functions.
+For each \(k\) a single interior point certifies the upper endpoint.
+At the lower endpoint we eliminate \(Y_0\) by concavity before
+subdividing the \(Z\)-interval.
 
 \subsection{Eliminating the continuous marker cutoff}
 
@@ -1844,9 +1860,7 @@ and below by the lower envelope. Hence the upper bound for
 
 \subsection{Rational error bounds}\label{sec:rounding}
 
-All decimals in the certificate are rationals. We give details of
-rounding to make the strict signs reproducible. A unit of the
-fixed-point scale is \(10^{-16}\). Reduce logarithms by powers of 2
+Use fixed-point units of \(10^{-16}\). Reduce logarithms by powers of 2
 to \([1,2]\), and use
 \[
   2\sum_{j=0}^{19}\frac{v^{2j+1}}{2j+1},\qquad v=\frac{x-1}{x+1}.
@@ -1929,8 +1943,7 @@ initial slope test fails, bisect the slope interval 15 times and
 take the midpoint of the final interval as \(y_*\). In
 \eqref{eq:tangent} use the lower bound for \(A\) and upper bound
 for \(B\) in \(T\), and the larger absolute endpoint for \(T'\).
-The accompanying integer and rational calculation checks the
-entire partition. The upper-endpoint examples have strictly positive
+The upper-endpoint examples have strictly positive
 margin, which persists on decreasing \(D\) slightly.
 
 For strictness at the lower endpoints, include the boundary
@@ -1951,7 +1964,6 @@ slightly larger \(D\) as well. This proves Theorem~\ref{thm:crit}.
 \appendix
 \section{A high divisor block in Vaughan's identity}\label{sec:vaughan}
 
-The comparison can also be applied before changing the full identity.
 Consider the two Type I sums in \cite[(2.1)]{OGP}, with
 \(b\le X^{.62204}\), divisor \(d=b\) and weight
 \(\mu(b)\log(n/b)\), or \(d=bc'\), \(c'\le X^{.00004}\) and
@@ -1971,7 +1983,7 @@ zero mode and the nonprimitive correction, respectively. Use
 Section~\ref{sec:zero} treats the old zero difference. The small
 nonzero terms together cost \(X^{.82604+O(\eps)}\) by the spacing
 bound, and the corrections \(X^{.65+o(1)}\). For the discarded
-moduli, use \(Z_q'\llog X/q\) and \eqref{eq:D2} on their counting
+moduli, use \(Z_q'\llog X/q\) and \eqref{eq:progression-moment} on their counting
 function, whose first moment is \(O_J(XL^{-J})\) by Rankin's bound.
 Fixed divisor weights are allowed here by expanding the gcd in the
 second moment and using \(\tau(ab)\le\tau(a)\tau(b)\).
@@ -1989,30 +2001,37 @@ To separate the conditions on \(b,bc',n\), box the five variables
 at ratio \(1+L^{-A_0}\). At any product boundary \(j_0\) the number
 of integers having a divisor within relative distance \(O(L^{-A_0})\)
 of \(j_0\) is \(O(X(L^{-A_0}+1/j_0))\) by summing over those divisors.
-Equation~\eqref{eq:D2} and divisor moments absorb the boundary boxes.
+Equation~\eqref{eq:progression-moment} and divisor moments absorb the boundary boxes.
 
-Otherwise \(t>X^{.529}\) is free and \(n/t\le2X^{.471}\).
-Smooth the same product cutoffs inward using the boundary estimate.
-For each new divisor separate the resulting smooth function of
-\(n/X\) by Fourier inversion in that variable, inserting a fixed
-outer cutoff. Its transform is bounded by a divisor power times
+\begin{samepage}
+Otherwise \(t>X^{.529}\) is free, with \(n/t\le2X^{.471}\).
+The boundary estimate permits inward smoothing. For each new divisor
+apply Fourier inversion in \(n/X\) with a fixed outer cutoff.
+The transform is bounded by a divisor power times
 \(O_N(L^{O_N(1)}(1+|\xi|)^{-N})\), so that the polynomial derivative
 losses of the common radial weight are integrable. Section~\ref{sec:typeone}
-gives \(X^{.9605+O(\eps)}\) for the new nonzero terms and compares
-the new zero modes. This proves the assertion for the original block.
+bounds the new nonzero terms by \(X^{.9605+O(\eps)}\) and compares
+the new zero modes, completing the proof.
+\par\end{samepage}
 
+\begin{samepage}
 \section*{Verification and acknowledgments}
 
-The accompanying rational certificate reproduces the intervals and
-the box counts in Section~\ref{sec:cert}. A separate Lean~4 file
-checks nineteen algebraic, geometric-exponent and finite sieve
-statements, including the deduction from the two mass inequalities.
-The analytic estimates are proved in the text. OpenAI's Codex
-assisted with mathematical exploration, drafting and computational
-checks.
+I chose the broad direction of this research and understand the work
+at that level. AI systems wrote the manuscript. Multiple AI agents
+reviewed the arguments, and scripts checked selected numerical and
+algebraic claims. I did not personally verify the technical mathematical
+derivations. I take responsibility for this submission. The
+\href{https://github.com/u5n/fi-primes-level-three-twentieths-p5/tree/v1.1.0}{accompanying files}
+include a rational certificate for Section~\ref{sec:cert} and a
+Lean~4 file covering nineteen statements on algebra, geometric
+exponents and the finite sieve deduction. OpenAI Codex was used
+for exploration, drafting and review.
+\par\end{samepage}
 
 \begin{thebibliography}{99}
-\raggedright
+\small\raggedright
+\setlength{\itemsep}{3pt}
 
 \bibitem{AAC}
 L. Alp\"oge, Anonymous and Claude,
@@ -2041,6 +2060,7 @@ American Mathematical Society, Providence, RI, 2010.
 L. Grimmelt, Vinogradov's theorem with Fouvry--Iwaniec primes,
 \emph{Algebra Number Theory} \textbf{16} (2022), 1705--1776.
 \href{https://doi.org/10.2140/ant.2022.16.1705}{doi:10.2140/ant.2022.16.1705}.
+Numbering as in \href{https://arxiv.org/abs/1809.10008v2}{arXiv:1809.10008, second version}.
 
 \bibitem{HB}
 D. R. Heath-Brown, Prime numbers in short intervals and a generalized

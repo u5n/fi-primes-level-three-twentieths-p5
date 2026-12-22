@@ -14,9 +14,9 @@ import argparse
 import re
 
 ROOT=Path(__file__).resolve().parent
-STEM="FI-Primes-Level-Three-Twentieths-P5-1.0.0"
-PDF=STEM+".pdf"
-ARCHIVE=STEM+"-source.zip"
+STEM="FI-Primes-Level-Three-Twentieths-P5-1.1.0"
+PDF="01-"+STEM+".pdf"
+ARCHIVE="02-"+STEM+"-source.zip"
 PAYLOAD=[PDF,"main.tex","verify.py","threshold_boxes.tsv","FI4Audit.lean",
          "LICENSE","LICENSE-paper.txt","CITATION.cff","README.md","SUBMISSION_PACK.md"]
 MANIFEST="SHA256SUMS"
@@ -311,7 +311,7 @@ def block_checks():
             check(sum(counts[1:])==p-chi-1-symbol)
             check(sum(counts)==p-chi and max(counts)<=2)
             tests+=1
-    # Check the D4 lifting multiplicities including u sharing primes with r.
+    # Check the affine lifting multiplicities including u sharing primes with r.
     for u,r,s in [(1,1,1),(1,3,5),(3,3,35),(6,15,7),(4,1,15),(5,15,7)]:
         check(gcd(u*r,s)==1)
         for nv in (1,2,13,17):
@@ -338,6 +338,10 @@ def block_checks():
         print('P5 normalized main lower',fmt(lower),'midpoint base >=',fmt(base),
               'fee <=',fmt(pen),'net >=',fmt(base-pen/(6-1/y)))
         if D==Q('.1499'):
+            # The crossing is decreasing in K here. Enclose both endpoints.
+            for k0 in (KL, KH):
+                cut=(D-k0*z*(half-2*z))/(1-k0*z)
+                check(Q('.122176289')<=cut<=Q('.122176290'))
             B,P=Q('23.8605'),Q('66.981')
             check(base>Q('23.86059')>B and pen<Q('66.98032')<P)
             check(B-P/(6-1/y)==Q(487743,22019000)>Q('.022'))
